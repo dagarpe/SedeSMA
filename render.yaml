@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: elecciones-sindicato
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /robots.txt
+    envVars:
+      - key: APP_TIMEZONE
+        value: Europe/Madrid
+      - key: ELECTION_TITLE
+        value: Control de Participación Sindical
+      # Opcional: si rellenas AUTO_ADMIN_PASS en el panel de Render,
+      # la app se auto-instalará sola cada vez que el contenedor gratuito despierte.
+      # - key: AUTO_ADMIN_USER
+      #   value: admin
+      # - key: AUTO_ADMIN_NAME
+      #   value: Administrador
+      # - key: AUTO_ADMIN_PASS
+      #   sync: false
