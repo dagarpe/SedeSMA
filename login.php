@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/src/bootstrap.php';
 
-if (get_current_user($pdo)) {
+if (get_authenticated_user($pdo)) {
     header('Location: index.php');
     exit;
 }
