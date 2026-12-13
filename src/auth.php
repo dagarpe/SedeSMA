@@ -54,7 +54,7 @@ function require_csrf_api(): void
 /**
  * Devuelve el usuario autenticado y activo (refrescado desde BD para reflejar cambios de rol/bloqueo al instante).
  */
-function get_current_user(PDO $pdo): ?array
+function get_authenticated_user(PDO $pdo): ?array
 {
     start_secure_session();
     $userId = $_SESSION['user_id'] ?? null;
@@ -79,7 +79,7 @@ function get_current_user(PDO $pdo): ?array
 
 function require_auth_page(PDO $pdo): array
 {
-    $user = get_current_user($pdo);
+    $user = get_authenticated_user($pdo);
     if (!$user) {
         header('Location: login.php');
         exit;
@@ -89,7 +89,7 @@ function require_auth_page(PDO $pdo): array
 
 function require_auth_api(PDO $pdo, array $allowedRoles = ['usuario', 'representante', 'admin']): array
 {
-    $user = get_current_user($pdo);
+    $user = get_authenticated_user($pdo);
     if (!$user) {
         json_response(['ok' => false, 'error' => 'No autenticado. Inicia sesión de nuevo.'], 401);
     }
